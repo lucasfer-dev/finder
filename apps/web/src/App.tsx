@@ -1,10 +1,11 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Link, Route, Routes } from "react-router";
-import { useQuery } from "@tanstack/react-query";
+import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query";
+import { BrowserRouter, Route, Routes } from "react-router";
+import { useState } from "react";
 import type { TransferegovCoverage, TransferegovOpportunity } from "@radar/collectors/transferegov";
+import { data as curated, eligibilityData, dossiers, extraPlans, betterLinks, linkKinds, sources } from "./curation.js";
+import type { CuratedRecord } from "./curation.js";
 
 const queryClient = new QueryClient();
-
 interface SearchResponse {
   updatedAt: string;
   opportunities: TransferegovOpportunity[];
@@ -13,98 +14,80 @@ interface SearchResponse {
   warning?: string;
   error?: string;
 }
-
 async function getOpportunities(): Promise<SearchResponse> {
   const response = await fetch("/api/transferegov");
   const data = await response.json() as SearchResponse;
   if (!response.ok) throw new Error(data.error ?? "Não foi possível consultar o Transferegov.");
   return data;
 }
-
-function formatDate(date: string | null): string {
-  if (!date) return "Prazo não informado";
-  return new Intl.DateTimeFormat("pt-BR", { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${date}T00:00:00Z`));
+type Item = CuratedRecord & { live?: boolean; start?: string | null; criteria?: string | null; call?: string; code?: string | null };
+type Track = { stage: string; owner: string; notes: string };
+const stages = ["Em análise", "Articulação", "Preparação", "Enviada", "Concluída"];
+const emptyTrack: Track = { stage: "Em análise", owner: "", notes: "" };
+const statusNames: Record<string,string> = {open:"Aberto",continuous:"Fluxo contínuo",conditional:"Condicionado",expired:"Encerrado",restricted:"Restrito",revoked:"Revogado",verify:"A verificar"};
+const fitNames: Record<string,string> = {direct:"Direta em potencial",partner:"Via parceria",no:"Incompatível",verify:"A verificar"};
+const nav = [{id:"dashboard",label:"Visão geral",icon:"grid"},{id:"explore",label:"Explorar editais",icon:"search"},{id:"saved",label:"Favoritos",icon:"bookmark"},{id:"pipeline",label:"Captação",icon:"layers"},{id:"calendar",label:"Agenda de prazos",icon:"calendar"},{id:"history",label:"Histórico",icon:"history"},{id:"sources",label:"Fontes de dados",icon:"database"}];
+const paths: Record<string,string> = {
+ grid:"M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z", search:"M21 21l-5-5 M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0",bookmark:"M6 3h12v18l-6-4-6 4z",layers:"M12 3 3 8l9 5 9-5-9-5z M3 12l9 5 9-5 M3 16l9 5 9-5",calendar:"M4 5h16v16H4z M4 10h16 M8 3v4 M16 3v4",history:"M3 12a9 9 0 1 0 3-7 M3 4v6h6 M12 7v5l4 2",database:"M4 6c0-4 16-4 16 0s-16 4-16 0z M4 6v12c0 4 16 4 16 0V6 M4 12c0 4 16 4 16 0",clock:"M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z M12 7v5l4 2",check:"M5 12l4 4L19 6",arrow:"M7 17 17 7 M7 7h10v10",refresh:"M20 7a9 9 0 0 0-15-2 M20 3v5h-5 M4 17a9 9 0 0 0 15 2 M4 21v-5h5",radar:"M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0z M12 12l8-8",chevron:"M9 6l6 6-6 6",back:"M19 12H5 M11 6l-6 6 6 6",building:"M4 21V8l8-5 8 5v13 M2 21h20 M9 10v3 M15 10v3 M9 16v5 M15 16v5",download:"M12 3v12 M7 10l5 5 5-5 M4 17v4h16v-4",menu:"M4 6h16 M4 12h16 M4 18h16"
+};
+function Icon({name}:{name:string}) { return <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={paths[name] ?? paths.grid}/></svg>; }
+function readStorage<T>(key:string,fallback:T):T { try { const raw=localStorage.getItem(key); return raw ? JSON.parse(raw) as T : fallback; } catch { return fallback; } }
+function writeStorage(key:string,value:unknown) { try { localStorage.setItem(key,JSON.stringify(value)); } catch { /* session remains usable */ } }
+function today() { const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());return ["year","month","day"].map(type=>parts.find(part=>part.type===type)?.value??"").join("-"); }
+function days(date:string|null) { return date ? Math.round((Date.parse(date)-Date.parse(today()))/86400000) : Infinity; }
+function formatDate(date:string|null) { return date && /^\d{4}-\d{2}-\d{2}$/.test(date) ? new Intl.DateTimeFormat("pt-BR",{dateStyle:"medium",timeZone:"UTC"}).format(new Date(date+"T00:00:00Z")) : "Não informado"; }
+function effective(x:Item) { return (x.status==="open"||x.status==="conditional") && days(x.deadline)<0 ? "expired" : x.status; }
+function history(x:Item) { return ["expired","restricted","revoked"].includes(effective(x)); }
+function assessment(x:Item) { return eligibilityData[x.id] ?? ["verify",x.fit,x.criteria || "Obter o regulamento e confirmar os requisitos do proponente.","A aplicação local ainda requer análise temática.","A natureza jurídica não confirma a habilitação.",""]; }
+function source(x:Item) { return betterLinks[x.id] ?? x.url; }
+function sourceKind(x:Item) { return x.live ? "Registro técnico na API oficial" : linkKinds[x.id] ?? "Fonte cadastrada"; }
+function normalize(s:string) { return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(); }
+function mapLive(x:TransferegovOpportunity):Item {
+ const profile=normalize(x.naturezaJuridica??"").includes("municipal")?["municipal"]:["osc"];
+ return {id:x.id,title:x.title,agency:x.agency??"Órgão não informado",theme:"Transferências públicas",value:"Valor a consultar",unit:"Programa federal; verificar instrumento",deadline:x.deadline,status:x.deadlineState==="open"?"open":x.deadlineState==="expired"?"expired":"verify",profile,fit:x.naturezaJuridica??"Natureza jurídica não informada",description:x.executingAgency?"Órgão executor: "+x.executingAgency:"Programa identificado na consulta oficial do Transferegov.",action:"Consultar critérios, instrumento e retificações antes de iniciar proposta.",url:x.officialUrl,year:x.proposalStart?Number(x.proposalStart.slice(0,4)):null,live:true,start:x.proposalStart,criteria:x.eligibilityCriteria,call:x.publicCallState,code:x.programCode};
 }
-
-function formatUpdate(date: string): string {
-  return new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short" }).format(new Date(date));
+function Tag({item}:{item:Item}) { return <span className={"tag "+effective(item)}>{statusNames[effective(item)]??"A verificar"}</span>; }
+function Fit({item}:{item:Item}) { const a=assessment(item);return <span className={"fit "+a[0]}><i/>{fitNames[a[0]]??"A verificar"}</span>; }
+function SourceLink({item}:{item:Item}) {return <a className="button secondary" href={source(item)} target="_blank" rel="noreferrer">{item.live?"Consultar registro":item.id==="impactarte"?"Abrir referência":item.id==="mcom"?"Acessar serviço":"Abrir edital / fonte"} <Icon name="arrow"/></a>;}
+function OpportunityCard({item,saved,onSave,onOpen}:{item:Item;saved:boolean;onSave:()=>void;onOpen:()=>void}) {
+ return <article className="opportunity-card"><div className="card-top"><span className="agency-icon">{item.agency.split(/\s+/).slice(0,2).map(s=>s[0]).join("").toUpperCase()}</span><div className="agency-text"><strong>{item.agency}</strong><small>{item.live?"API oficial":"Curadoria editorial"}</small></div><button type="button" className={"icon-button "+(saved?"selected":"")} aria-label={saved?"Remover favorito":"Salvar oportunidade"} aria-pressed={saved} onClick={onSave}><Icon name="bookmark"/></button></div><div className="card-tags"><Tag item={item}/><Fit item={item}/></div><h3>{item.title}</h3><p className="card-description">{item.description}</p><div className="card-facts"><div><small>RECURSOS</small><strong>{item.value}</strong></div><div><small>PRAZO</small><strong>{formatDate(item.deadline)}</strong></div></div><div className="card-fit"><small>PROPOSTA / ENQUADRAMENTO</small><p>{assessment(item)[1]}</p></div><div className="card-actions"><button className="button primary" onClick={onOpen}>Ver dossiê <Icon name="chevron"/></button><SourceLink item={item}/></div></article>;
 }
-
+function Detail({item,track,onTrack,onBack}:{item:Item;track:Track|undefined;onTrack:(t:Track)=>void;onBack:()=>void}) {
+ const a=assessment(item),d=dossiers[item.id],e=extraPlans[item.id],t=track??emptyTrack;
+ const blocks=[["Como funciona",d?.[0]??item.description],["Quem pode apresentar",a[1]],["Requisitos de participação",a[2]],["Aplicação na Casa",d?.[1]??a[3]],["Recursos e condições",item.value+" — "+item.unit+". Conferir despesas financiáveis, contrapartida, desembolso e prestação de contas no instrumento."],["Documentos e preparação",d?.[2]??"Obter regulamento, anexos e comprovação da habilitação institucional."],["Como participar",e?.[0]??item.action],["Impedimentos e riscos",d?.[3]??a[4]]];
+ return <section className="detail"><button className="button secondary" onClick={onBack}><Icon name="back"/> Voltar às oportunidades</button><div className="detail-hero panel"><div><p className="eyebrow">{item.agency} / {item.theme}</p><h1>{item.title}</h1><p>{item.description}</p><div className="card-tags"><Tag item={item}/><Fit item={item}/></div></div><div className="detail-actions"><SourceLink item={item}/><small>{sourceKind(item)}</small></div></div><div className="detail-layout"><aside className="detail-nav panel"><h3>Neste dossiê</h3>{blocks.map(([title],i)=><a href={"#dossier-"+i} key={title}>{String(i+1).padStart(2,"0")} · {title}</a>)}<a href="#tracking">Acompanhamento</a></aside><div className="detail-body"><div className="panel verdict"><span className="eyebrow">Parecer de triagem</span><h2>{fitNames[a[0]]??"A verificar"}</h2><p>{item.fit}. {history(item)?"Edição histórica ou restrita: não iniciar inscrição sem nova chamada válida.":"A análise não garante a habilitação jurídica da Casa, do Vielas ou da Prefeitura."}</p></div>{blocks.map(([title,body],i)=><article className="panel dossier-block" id={"dossier-"+i} key={title}><span className="section-number">{String(i+1).padStart(2,"0")}</span><div><h2>{title}</h2><p>{body}</p>{i===6&&<ol>{(history(item)?["Arquivar regulamento e resultados.","Preparar documentação e proposta-base.","Monitorar nova publicação oficial."]:["Validar prazo e retificações.","Confirmar proponente e documentos.","Enviar pelo canal previsto, se habilitado.","Acompanhar o resultado e formalização."]).map(s=><li key={s}>{s}</li>)}</ol>}{i===2&&item.criteria&&<p className="criteria">Critérios publicados: {item.criteria}</p>}{i===7&&item.call&&<p>Chamamento público: {item.call==="yes"?"indicado":item.call==="no"?"não indicado":"não informado"}. Código: {item.code??"não informado"}. Início: {formatDate(item.start??null)}.</p>}</div></article>)}<article className="panel dossier-block"><span className="section-number"><Icon name="arrow"/></span><div><h2>Fontes e comprovação</h2><p>Curadoria importada em 30/11/2026; confira os documentos originais e retificações. Links de portal ou referência não equivalem ao PDF do edital.</p><div className="card-actions"><SourceLink item={item}/>{a[5]&&<a className="button secondary" href={a[5]} target="_blank" rel="noreferrer">Referência complementar <Icon name="arrow"/></a>}</div></div></article><article className="panel track-form" id="tracking"><h2>Acompanhamento</h2><p>Salvo apenas neste navegador.</p><label>Etapa<select value={t.stage} onChange={event=>onTrack({...t,stage:event.target.value})}>{stages.map(s=><option key={s}>{s}</option>)}</select></label><label>Responsável<input value={t.owner} onChange={event=>onTrack({...t,owner:event.target.value})}/></label><label>Anotações<textarea rows={4} value={t.notes} onChange={event=>onTrack({...t,notes:event.target.value})}/></label><button className="button primary" onClick={()=>onTrack(t)}>Salvar na captação</button></article></div></div></section>;
+}
 export function HomePage() {
-  const { data, error, isPending, refetch, isFetching } = useQuery({
-    queryKey: ["transferegov-opportunities"],
-    queryFn: getOpportunities,
-    retry: 1,
-    staleTime: 5 * 60 * 1000,
-  });
-
-  return (
-    <main className="page-shell">
-      <header className="topbar">
-        <a className="brand" href="/" aria-label="Radar de Editais, início">
-          <span className="brand-mark" aria-hidden="true">R</span>
-          <span>Radar de Editais</span>
-        </a>
-        <nav aria-label="Navegação principal">
-          <Link to="/">Início</Link>
-        </nav>
-      </header>
-      <section className="welcome" aria-labelledby="welcome-title">
-        <p className="eyebrow">SEPEC · Queimados, RJ</p>
-        <h1 id="welcome-title">Oportunidades que não podem passar despercebidas.</h1>
-        <p className="intro">
-          Um lugar para encontrar editais, acompanhar prazos e organizar oportunidades
-          para a Prefeitura e o Instituto Vielas.
-        </p>
-      </section>
-      <section className="opportunities" aria-labelledby="opportunities-title">
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow">Busca oficial · Transferegov.br</p>
-            <h2 id="opportunities-title">Oportunidades abertas</h2>
-          </div>
-          <button className="refresh-button" type="button" onClick={() => void refetch()} disabled={isFetching}>
-            {isFetching ? "Atualizando…" : "Atualizar busca"}
-          </button>
-        </div>
-        {isPending && <p className="setup-note" role="status">Consultando programas com prazo aberto na fonte oficial…</p>}
-        {error && <div className="error-note" role="alert"><span>{error.message}</span><button type="button" onClick={() => void refetch()}>Tentar novamente</button></div>}
-        {data && <p className="update-note" role="status">Dados consultados em {formatUpdate(data.updatedAt)}{data.cacheStatus === "stale" ? " · exibindo última consulta disponível" : ""} · cobertura: {data.coverage.yearsInScope[0]}–{data.coverage.yearsInScope.at(-1)}.</p>}
-        {data?.warning && <p className="warning-note" role="status">{data.warning}</p>}
-        {data && !data.coverage.exhaustive && <div className="warning-note" role="status">Busca histórica parcial. Foram lidas {data.coverage.pagesRead} de {data.coverage.pagesAvailable} páginas conhecidas; alguns programas podem não aparecer.{data.coverage.partialReasons.length > 0 && <details><summary>Detalhes da cobertura</summary><ul>{data.coverage.partialReasons.map((reason) => <li key={reason}>{reason}</li>)}</ul></details>}</div>}
-        {data?.opportunities.length === 0 && <p className="empty-state">Nenhuma oportunidade com prazo confirmado foi encontrada nos dados consultados. A busca cobre o ano atual e os cinco anos anteriores para RJ.</p>}
-        <div className="opportunity-list">
-          {data?.opportunities.map((item) => (
-            <article className="opportunity-card" key={item.id}>
-              <div className="card-meta"><span>{item.publicCallState === "yes" ? "Chamamento público indicado" : item.publicCallState === "no" ? "Sem chamamento indicado" : "Chamamento não informado"}</span><span>Prazo confirmado · aberto</span></div>
-              <h3>{item.title}</h3>
-              <p className="agency">{item.agency ?? "Órgão não informado"}{item.executingAgency ? ` · ${item.executingAgency}` : ""}</p>
-              <dl className="opportunity-details">
-                <div><dt>Natureza jurídica na fonte</dt><dd>{item.naturezaJuridica ?? "Não informada"}</dd></div>
-                <div><dt>Recebimento de propostas</dt><dd>{formatDate(item.proposalStart)} até {formatDate(item.deadline)}</dd></div>
-                <div><dt>Elegibilidade da instituição</dt><dd>Não verificada — consulte os critérios e o documento oficial.</dd></div>
-              </dl>
-              {item.eligibilityCriteria && <p className="criteria">Critérios publicados: {item.eligibilityCriteria}</p>}
-              <a className="official-link" href={item.officialUrl} target="_blank" rel="noreferrer">Abrir consulta técnica na API oficial <span aria-hidden="true">↗</span></a>
-            </article>
-          ))}
-        </div>
-        <p className="source-caveat">A natureza jurídica e os critérios são indicações da fonte, não uma confirmação de elegibilidade da Prefeitura ou do Instituto Vielas. Verifique o documento e a situação no registro oficial antes de iniciar uma proposta.</p>
-      </section>
-      <footer>Radar de Editais · Casa da Inovação Ziraldo</footer>
-    </main>
-  );
+ const {data,error,isPending,refetch,isFetching}=useQuery({queryKey:["transferegov-opportunities"],queryFn:getOpportunities,retry:1,staleTime:5*60*1000});
+ const [view,setView]=useState("dashboard"),[search,setSearch]=useState(""),[profile,setProfile]=useState("all"),[status,setStatus]=useState("all"),[fit,setFit]=useState("all"),[year,setYear]=useState("all"),[page,setPage]=useState(1),[selected,setSelected]=useState<string|null>(null),[menu,setMenu]=useState(false);
+ const [saved,setSaved]=useState<string[]>(()=>readStorage("radar-v10-saved",[]));
+ const [tracking,setTracking]=useState<Record<string,Track>>(()=>readStorage("radar-v10-tracking",{}));
+ const items:Item[]=[...curated,...(data?.opportunities??[]).map(mapLive)];
+ const open=items.filter(x=>effective(x)==="open"), urgent=open.filter(x=>days(x.deadline)<=15), historical=items.filter(history), active=items.filter(x=>["open","continuous","conditional"].includes(effective(x)));
+ const selectedItem=items.find(x=>x.id===selected);
+ const allFiltered=items.filter(x=>(view!=="saved"||saved.includes(x.id))&&(view!=="history"||history(x))&&(profile==="all"||x.profile.includes(profile))&&(status==="all"||effective(x)===status)&&(fit==="all"||assessment(x)[0]===fit)&&(year==="all"||String(x.year)===year)&&normalize([x.title,x.agency,x.theme,x.description,x.fit,x.criteria].join(" ")).includes(normalize(search.trim()))).sort((a,b)=>Number(history(a))-Number(history(b))||(a.deadline??"9999").localeCompare(b.deadline??"9999"));
+ const pages=Math.max(1,Math.ceil(allFiltered.length/12)), currentPage=Math.min(page,pages), visible=allFiltered.slice((currentPage-1)*12,currentPage*12);
+ const counts=[{label:"Aberto",n:open.length,color:"cyan"},{label:"Fluxo contínuo",n:items.filter(x=>effective(x)==="continuous").length,color:"green"},{label:"Condicionado",n:items.filter(x=>effective(x)==="conditional").length,color:"orange"},{label:"Histórico / restrito",n:historical.length,color:"yellow"},{label:"A verificar",n:items.filter(x=>effective(x)==="verify").length,color:"muted"}];
+ const monthMap=new Map<string,number>();for(const item of active){if(item.deadline&&days(item.deadline)>=0){const key=item.deadline.slice(0,7);monthMap.set(key,(monthMap.get(key)??0)+1);}}
+ const months=[...monthMap.entries()].sort(([a],[b])=>a.localeCompare(b)).slice(0,8);
+ const municipal=items.filter(x=>x.profile.includes("municipal")).length,osc=items.filter(x=>x.profile.includes("osc")).length;
+ const direct=items.filter(x=>assessment(x)[0]==="direct").length,partner=items.filter(x=>assessment(x)[0]==="partner").length;
+ function changeView(next:string){setView(next);setSelected(null);setPage(1);setMenu(false);setSearch("");setProfile("all");setStatus("all");setFit("all");setYear("all");window.scrollTo(0,0);}
+ function openDetail(id:string){setSelected(id);window.scrollTo(0,0);}
+ function toggleSaved(id:string){const next=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];setSaved(next);writeStorage("radar-v10-saved",next);}
+ function updateTrack(id:string,value:Track){const next={...tracking,[id]:value};setTracking(next);writeStorage("radar-v10-tracking",next);}
+ function exportCsv(){const escape=(v:string)=>'"'+(/^[=+\-@\t\r]/.test(v)?"'":"")+v.replace(/"/g,'""')+'"';const csv=[["Título","Órgão","Status","Prazo","Recursos","Viabilidade","Fonte"],...allFiltered.map(x=>[x.title,x.agency,statusNames[effective(x)]??"",x.deadline??"",x.value,fitNames[assessment(x)[0]]??"",source(x)])].map(row=>row.map(escape).join(";")).join("\n");const url=URL.createObjectURL(new Blob(["\uFEFF",csv],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="radar-editais.csv";a.click();URL.revokeObjectURL(url);}
+ const card=(item:Item)=><OpportunityCard key={item.id} item={item} saved={saved.includes(item.id)} onSave={()=>toggleSaved(item.id)} onOpen={()=>openDetail(item.id)}/>;
+ return <div className="app-shell"><aside className={"sidebar "+(menu?"mobile-open":"")}><button className="brand" onClick={()=>changeView("dashboard")}><span className="brand-mark"><Icon name="radar"/></span><span>radar<span className="brand-dot">.</span><small>INTELIGÊNCIA DE CAPTAÇÃO</small></span></button><div className="workspace"><span className="workspace-mark"><Icon name="building"/></span><div><strong>Casa da Inovação</strong><small>SEPEC · Queimados</small></div></div><p className="nav-label">ESPAÇO DE TRABALHO</p><nav aria-label="Navegação principal">{nav.map(n=><button key={n.id} className={view===n.id?"active":""} aria-current={view===n.id?"page":undefined} onClick={()=>changeView(n.id)}><Icon name={n.icon}/>{n.label}{n.id==="saved"&&saved.length>0&&<span className="nav-count">{saved.length}</span>}</button>)}</nav><div className="sidebar-footer"><span className="connection-dot"/> <strong>Radar institucional</strong><small>Curadoria + fonte pública</small><div className="brand-stripe"/></div></aside><main className="main"><header className="topbar"><button className="icon-button mobile-toggle" aria-label="Abrir menu" onClick={()=>setMenu(!menu)}><Icon name="menu"/></button><div className="top-search"><Icon name="search"/><input aria-label="Pesquisar oportunidades" placeholder="Pesquisar editais, órgãos ou temas" value={search} onChange={event=>{if(!["explore","history","saved"].includes(view)){changeView("explore");}setSearch(event.target.value);setSelected(null);setPage(1);}}/></div><span className="top-context">Casa da Inovação / SEPEC</span><button className="button secondary" onClick={()=>void refetch()} disabled={isFetching}><Icon name="refresh"/> {isFetching?"Consultando…":"Atualizar fonte"}</button><span className="avatar">CI</span></header><div className="page-wrap"><div className="source-health" role="status"><span className={"connection-dot "+(error||data?.cacheStatus==="stale"?"offline":"")}/>{isPending?"Consultando programas com prazo aberto na fonte oficial…":error?"Transferegov indisponível; curadoria local permanece acessível.":data?"Transferegov · "+(data.cacheStatus==="stale"?"última consulta disponível":"consulta recebida")+" · "+new Date(data.updatedAt).toLocaleString("pt-BR"):"Curadoria editorial"}<span className="health-meta">Curadoria: 30/11/2026</span></div>{data?.warning&&<p className="notice">{data.warning}</p>}{data&&!data.coverage.exhaustive&&<details className="notice"><summary>Cobertura parcial · {data.coverage.pagesRead} de {data.coverage.pagesAvailable} páginas conhecidas</summary>{data.coverage.partialReasons.map(reason=><p key={reason}>{reason}</p>)}</details>}
+ {selectedItem?<Detail item={selectedItem} track={tracking[selectedItem.id]} onTrack={value=>updateTrack(selectedItem.id,value)} onBack={()=>setSelected(null)}/>:<>
+ <div className="page-head"><div><p className="eyebrow">RADAR DE EDITAIS / {nav.find(n=>n.id===view)?.label.toUpperCase()}</p><h1>{view==="dashboard"?"Inteligência de captação":nav.find(n=>n.id===view)?.label}</h1><p>Casa da Inovação Ziraldo · Prefeitura de Queimados · Instituto Vielas</p></div>{view==="dashboard"?<button className="button primary" onClick={()=>changeView("explore")}>Explorar editais <Icon name="chevron"/></button>:["explore","saved","history"].includes(view)&&<button className="button secondary" onClick={exportCsv}><Icon name="download"/> Exportar CSV</button>}</div>
+ {view==="dashboard"&&<><div className="dashboard-top"><section className="panel summary-panel"><div className="panel-heading"><div><h2>Radar de oportunidades</h2><p>Indicadores dos registros disponíveis</p></div><span className="tiny-label">BASE ATUAL</span></div><div className="metrics">{[{label:"Oportunidades abertas",n:open.length,icon:"layers",color:"cyan",filter:"open"},{label:"Prazos em até 15 dias",n:urgent.length,icon:"clock",color:"orange",filter:""},{label:"Via parceria",n:partner,icon:"building",color:"yellow",filter:""},{label:"Edições históricas",n:historical.length,icon:"history",color:"blue",filter:""}].map((m,i)=><button key={m.label} className={"metric "+m.color} onClick={()=>{changeView(i===3?"history":i===1?"calendar":"explore");if(i===0)setStatus("open");if(i===2)setFit("partner");}}><Icon name={m.icon}/><strong>{m.n}</strong><small>{m.label}</small><span>Consultar <Icon name="chevron"/></span></button>)}</div></section><section className="panel status-panel"><div className="panel-heading"><div><h2>Distribuição da base</h2><p>Por situação registrada</p></div><span className="tiny-label">{items.length} REG.</span></div><div className="status-bars">{counts.map(c=><div key={c.label}><span>{c.label}</span><div className="bar-track"><i className={c.color} style={{width:(items.length?100*c.n/items.length:0)+"%"}}/></div><b>{c.n}</b></div>)}</div></section></div>
+ <div className="dashboard-mid"><section className="panel priority-panel"><div className="panel-heading"><div><h2>Oportunidades em destaque</h2><p>Próximos prazos e fluxo contínuo</p></div><button className="text-button" onClick={()=>changeView("explore")}>Ver todas <Icon name="chevron"/></button></div>{[...active].sort((a,b)=>(a.deadline??"9999").localeCompare(b.deadline??"9999")).slice(0,5).map((x,i)=><button className="priority-row" key={x.id} onClick={()=>openDetail(x.id)}><span className="rank">{String(i+1).padStart(2,"0")}</span><div><strong>{x.title}</strong><small>{x.agency}</small></div><Tag item={x}/><span className="priority-date">{formatDate(x.deadline)}</span><Icon name="chevron"/></button>)}{!active.length&&<p>Sem oportunidades ativas na base disponível.</p>}</section><section className="panel audience-panel"><div className="panel-heading"><div><h2>Perfis institucionais</h2><p>Natureza de referência, não habilitação</p></div></div><div className="audience-chart"><div className="ring" style={{background:"conic-gradient(var(--cyan) 0 "+(items.length?100*direct/items.length:0)+"%, var(--surface3) 0 100%)"}}><div><strong>{direct}</strong><small>direta em potencial</small></div></div><div className="audience-legend"><div><i className="cyan-dot"/><span>Prefeitura</span><b>{municipal}</b></div><div><i className="orange-dot"/><span>OSC / Vielas</span><b>{osc}</b></div><small>Um registro pode ter ambos os perfis.</small></div></div></section></div>
+ <div className="dashboard-bottom"><section className="panel"><div className="panel-heading"><div><h2>Captação em andamento</h2><p>Registros acompanhados neste navegador</p></div><button className="text-button" onClick={()=>changeView("pipeline")}>Abrir <Icon name="chevron"/></button></div><div className="pipeline-mini">{stages.map(s=><div key={s}><span>{s}</span><strong>{Object.values(tracking).filter(t=>t.stage===s).length}</strong></div>)}</div></section><section className="panel deadlines-panel"><div className="panel-heading"><div><h2>Calendário de oportunidades</h2><p>Quantidade de prazos cadastrados por mês</p></div><button className="text-button" onClick={()=>changeView("calendar")}>Agenda <Icon name="chevron"/></button></div><div className="month-chart">{months.length?months.map(([month,n])=><div key={month}><strong>{n}</strong><div className="month-column"><i style={{height:(100*n/Math.max(...months.map(m=>m[1])))+"%"}}/></div><small>{month.slice(5)+"/"+month.slice(2,4)}</small></div>):<p>Sem prazos futuros informados.</p>}</div></section></div><div className="section-head"><div><h2>Editais para explorar</h2><p>Veja a análise completa e a fonte de cada registro.</p></div><button className="text-button" onClick={()=>changeView("explore")}>Ver todos <Icon name="chevron"/></button></div><div className="opportunity-list">{[...active].sort((a,b)=>(a.deadline??"9999").localeCompare(b.deadline??"9999")).slice(0,6).map(card)}</div></>}
+ {["explore","saved","history"].includes(view)&&<><div className="panel filters"><label>Perfil<select value={profile} onChange={e=>{setProfile(e.target.value);setPage(1);}}><option value="all">Todos os perfis</option><option value="municipal">Prefeitura / SEPEC</option><option value="osc">OSC / Instituto Vielas</option></select></label><label>Situação<select value={status} onChange={e=>{setStatus(e.target.value);setPage(1);}}><option value="all">Todas</option>{Object.entries(statusNames).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></label><label>Viabilidade<select value={fit} onChange={e=>{setFit(e.target.value);setPage(1);}}><option value="all">Todas</option>{Object.entries(fitNames).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></label><label>Ano<select value={year} onChange={e=>{setYear(e.target.value);setPage(1);}}><option value="all">Todos</option>{[...new Set(items.map(x=>x.year).filter(Boolean))].sort((a,b)=>Number(b)-Number(a)).map(y=><option key={y} value={String(y)}>{y}</option>)}</select></label><button className="button secondary" onClick={()=>{setProfile("all");setStatus("all");setFit("all");setYear("all");setSearch("");setPage(1);}}>Limpar filtros</button></div><div className="section-head"><p>{allFiltered.length} registros encontrados · curadoria e API</p></div><div className="opportunity-list">{visible.map(card)}</div>{!visible.length&&<div className="panel empty">Nenhuma oportunidade corresponde aos filtros.</div>}<div className="pagination"><button className="button secondary" disabled={currentPage===1} onClick={()=>setPage(currentPage-1)}>Anterior</button><span>{currentPage} de {pages}</span><button className="button secondary" disabled={currentPage===pages} onClick={()=>setPage(currentPage+1)}>Próxima</button></div></>}
+ {view==="pipeline"&&<div className="pipeline">{stages.map(s=><section className="panel pipeline-column" key={s}><h3>{s}</h3>{items.filter(x=>tracking[x.id]?.stage===s).map(x=><button key={x.id} className="pipeline-item" onClick={()=>openDetail(x.id)}><strong>{x.title}</strong><small>{tracking[x.id]?.owner||"Sem responsável"}</small></button>)}{!items.some(x=>tracking[x.id]?.stage===s)&&<p>Sem registros.</p>}</section>)}</div>}
+ {view==="calendar"&&<section className="panel agenda"><h2>Prazos cadastrados</h2>{active.filter(x=>x.deadline&&days(x.deadline)>=0).sort((a,b)=>(a.deadline??"").localeCompare(b.deadline??"")).map(x=><button className="priority-row" key={x.id} onClick={()=>openDetail(x.id)}><span className="agenda-date">{formatDate(x.deadline)}</span><div><strong>{x.title}</strong><small>{x.agency}</small></div><Tag item={x}/><Icon name="chevron"/></button>)}{!months.length&&<p>Nenhum prazo futuro informado.</p>}</section>}
+ {view==="sources"&&<div className="opportunity-list">{sources.map(([name,type,url,method])=><article className="panel source-card" key={name}><span className="agency-icon"><Icon name="database"/></span><h2>{name}</h2><p>{type}</p><small>{method??"Portal catalogado · sem integração automática"}</small><a className="button secondary" href={url} target="_blank" rel="noreferrer">Acessar fonte <Icon name="arrow"/></a></article>)}</div>}
+ </>}<footer>Radar de Editais · Casa da Inovação Ziraldo / SEPEC <span>Triagem informativa. A fonte oficial prevalece.</span></footer></div></main></div>;
 }
-
-export function App() {
-  return (
-    <QueryClientProvider client={queryClient}>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="*" element={<HomePage />} />
-        </Routes>
-      </BrowserRouter>
-    </QueryClientProvider>
-  );
-}
+export function App(){return <QueryClientProvider client={queryClient}><BrowserRouter><Routes><Route path="/" element={<HomePage/>}/><Route path="*" element={<HomePage/>}/></Routes></BrowserRouter></QueryClientProvider>;}
