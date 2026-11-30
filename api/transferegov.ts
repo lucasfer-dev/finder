@@ -1,4 +1,4 @@
-import { handleTransferegovRequest } from "../apps/web/functions/api/transferegov.ts";
+import { handleTransferegovRequest } from "../apps/web/functions/api/transferegov";
 
 export default {
   async fetch(request: Request): Promise<Response> {
