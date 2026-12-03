@@ -48,7 +48,7 @@ export function InstitutionalWorkspace({mode="overview",seed,catalog=[],onOpen,o
    let path=draft.storage_path,newPath:string|null=null;
    if(currentKind==="document"&&file){newPath=await uploadDocument(chosen,file,token);path=newPath;}
    const payload={title:draft.title.trim(),body:draft.body,due_date:draft.due_date||null,owner_name:draft.owner_name,keywords:draft.keywords,status:draft.status,opportunity_id:draft.opportunity_id,source_url:safe,application_stage:draft.application_stage,checklist_completed:draft.checklist_completed,storage_path:path};
-   try{await api<void>("/rest/v1/radar_records"+(editId?"?id=eq."+editId+"&institution_id=eq."+chosen:""),token,{method:editId?"PATCH":"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify(editId?payload:{...payload,institution_id:chosen,kind:currentKind})});}catch(e){if(newPath)await cleanupDocument(newPath,token).catch(()=>undefined);throw e;}
+   try{const saved=await api<Entry[]>("/rest/v1/radar_records"+(editId?"?id=eq."+editId+"&institution_id=eq."+chosen:""),token,{method:editId?"PATCH":"POST",headers:{Prefer:"return=representation"},body:JSON.stringify(editId?payload:{...payload,institution_id:chosen,kind:currentKind})});if(saved.length!==1)throw new Error("Registro não salvo. Confira suas permissões.");}catch(e){if(newPath)await cleanupDocument(newPath,token).catch(()=>undefined);throw e;}
    await load(token);reset();
  },"Registro salvo na instituição.");}
  async function logout(){const previous=session;activeToken.current="";setSession(null);setMembers([]);setRecords([]);setGrants([]);setRequests([]);setAudit([]);reset();setNotice("");if(previous)await signOut(previous).catch(()=>undefined);}
