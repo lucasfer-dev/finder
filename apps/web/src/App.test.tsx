@@ -17,12 +17,16 @@ describe("HomePage", () => {
 
     expect(html).toContain("Radar de Editais");
     expect(html).toContain("SEPEC");
-    expect(html).toContain("Oportunidades abertas");
+    expect(html).toContain("Oportunidades abertas / condicionadas");
     expect(html).toContain("Consultando programas com prazo aberto na fonte oficial");
     expect(html).not.toContain("Edital fictício");
     expect(html).toContain("Oportunidades recomendadas");
     expect(html).toContain("Próximos prazos");
     expect(html).toContain("Programas oficiais abertos");
     expect(html).toContain("Ir ao conteúdo");
+    expect(html).toContain("Buscar editais");
+    expect(html).toContain("Fontes prioritárias");
+    expect(html).not.toContain("Equipe e permissões");
+    expect(html).not.toContain("Integrações e agentes");
   });
 });

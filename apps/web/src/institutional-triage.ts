@@ -1,6 +1,6 @@
 export const profiles = [
-  { id: "casa", name: "Casa da Inovação", themes: ["inclusão digital", "robótica", "tecnologia", "educação", "programação", "inteligência artificial", "empreendedorismo", "computadores", "laboratório", "capacitação", "inovação"], proponent: "Identificar Prefeitura ou OSC autorizada; a Casa é beneficiária potencial." },
-  { id: "sepec", name: "Prefeitura / SEPEC", themes: ["desenvolvimento econômico", "empreendedorismo", "inovação", "tecnologia", "capacitação", "modernização", "desenvolvimento territorial", "cooperação"], proponent: "Prefeitura de Queimados, sujeita à validação da competência e representação." },
+  { id: "casa", name: "Casa da Inovação", themes: ["inclusão digital", "robótica", "tecnologia", "educação", "programação", "inteligência artificial", "empreendedorismo", "computadores", "laboratório", "capacitação", "inovação", "ciência", "divulgação científica", "laboratórios", "empreendedorismo digital", "pesquisa aplicada"], proponent: "Identificar Prefeitura ou OSC autorizada; a Casa é beneficiária potencial." },
+  { id: "sepec", name: "Prefeitura / SEPEC", themes: ["desenvolvimento econômico", "empreendedorismo", "inovação", "tecnologia", "capacitação", "modernização", "desenvolvimento territorial", "cooperação", "cidades inteligentes", "transformação digital", "infraestrutura", "desenvolvimento sustentável", "educação", "gestão pública", "economia solidária"], proponent: "Prefeitura de Queimados, sujeita à validação da competência e representação." },
   { id: "vielas", name: "Instituto Vielas", themes: ["educação", "inclusão", "cidadania", "social", "comunitário", "capacitação", "juventude", "tecnologia"], proponent: "Instituto Vielas, sujeito à validação documental e jurídica." },
 ] as const;
 

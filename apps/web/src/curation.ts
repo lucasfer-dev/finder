@@ -23,3 +23,176 @@ export const betterLinks: Record<string, string> = {"bndes": "https://www.bndes.
 export const linkKinds: Record<string, string> = {"mcom": "Serviço oficial", "bndes": "Portal oficial do programa", "cnpq": "Chamada oficial e anexos", "finep": "Chamada oficial e anexos", "faperj33": "Edital oficial (PDF)", "crc24": "Edital oficial (PDF)", "olimpiadas24": "Portal oficial do programa", "mds26": "Notícia oficial", "bndes5": "Portal oficial do programa", "renner26": "Portal de editais do instituto", "pollination": "Regras do financiador", "steam26": "Página do prêmio", "cmdca23": "Diário Oficial — registro histórico", "impactarte": "Referência secundária — edital não localizado"};
 
 export const dossiers: Record<string, string[]> = {"bndes": ["O BNDES seleciona instituições articuladoras que estruturam uma carteira de projetos nas periferias. O projeto articulador deve somar pelo menos R$ 20 milhões com contrapartida e reunir no mínimo dez subprojetos. O valor cadastrado é por subprojeto, não uma transferência imediata à Casa.", "O Vielas pode buscar uma articuladora com atuação na Baixada e propor um núcleo de inclusão produtiva: formação em vendas digitais, gestão, ferramentas de IA e apoio continuado a empreendedores. Definir bairros, público, número de negócios acompanhados e resultados de renda.", "Preparar portfólio de atuação territorial, evidências de pelo menos dois anos de trabalho, orçamento preliminar, plano de metas e carta de interesse da articuladora. Perguntar quem será responsável pelo contrato, contrapartida e seleção local.", "O prazo de 04/12 é da chamada principal. Não significa que a Casa possa protocolar diretamente um subprojeto até essa data."], "mcom": ["O programa recupera computadores descartados em centros de recondicionamento (CRCs) e doa equipamentos a Pontos de Inclusão Digital. A solicitação é feita por serviço digital do Gov.br, com análise e atendimento conforme disponibilidade. Não há pagamento em dinheiro.", "Inventariar as máquinas existentes e o déficit por sala. Propor ampliação do laboratório gratuito para cursos de informática, programação e atendimento à comunidade. Definir responsável pela guarda, manutenção e uso compartilhado.", "Acessar o serviço oficial com conta Gov.br; definir se a Prefeitura ou o Vielas será o solicitante e responsável patrimonial; preparar CNPJ, endereço, identificação do representante, justificativa da quantidade, fotos do ambiente e comprovação das condições de instalação. Conferir campos exigidos no formulário.", "Antes de aceitar a doação, verificar os encargos de uso e manutenção, transporte, entrega, patrimônio e relação com o termo de colaboração. Quantidade e data de entrega não são garantidas."], "cnpq": ["O CNPq seleciona propostas de eventos de ciência e tecnologia de alcance nacional ou internacional. O apoio é para a realização do evento, conforme linha e itens financiáveis; não se trata de verba livre para manter um laboratório municipal.", "Articular UFRRJ, IFRJ ou outra instituição habilitada para um congresso de educação tecnológica com programação científica, participação de diferentes estados e atividades abertas na Baixada. A Casa pode oferecer local, oficinas e mobilização.", "Identificar coordenador elegível, instituição responsável, comissão científica, histórico do evento, programação, alcance geográfico, público esperado e orçamento detalhado. Confirmar cadastro e procedimento de envio com o parceiro.", "Uma feira apenas municipal não atende ao alcance dessa chamada. Não transformar artificialmente o evento em nacional só para cumprir o requisito."], "finep": ["A Finep oferece apoio financeiro não reembolsável para desenvolver ou adaptar tecnologias voltadas a empreendimentos econômicos solidários. A proposta passa por habilitação e avaliação de mérito; o financiamento é vinculado às despesas aprovadas. Há regras de contrapartida para convenentes públicos e vedação a financiamento duplicado.", "Construir com uma ICT um piloto de plataforma de comercialização, gestão ou finanças solidárias para cooperativas e associações. A Casa pode apoiar diagnóstico, testes com usuários, capacitação e validação no território.", "Confirmar cadastro SISGON do proponente e da ICT, incubadora e núcleo exigidos. Mapear empreendimentos beneficiados, demanda real, plano de pesquisa e desenvolvimento, entregas, cronograma, orçamento e responsabilidades formais.", "O cadastro institucional encerrou em 17/11/2026. Só investir na proposta atual se o parceiro já estiver habilitado e puder incluir a participação da Casa conforme o instrumento."], "loterj": ["A subvenção seleciona OSCs para equipar ambientes de inclusão digital e apoio educacional em territórios expressamente delimitados. O recurso tem finalidade específica, não sendo uma chamada geral de manutenção institucional.", "Para futura edição, desenhar uma sala de informática para adolescentes vulneráveis, com inventário de bens, turmas gratuitas e plano de acompanhamento escolar. A proposta deve estar vinculada ao território permitido.", "Guardar diagnóstico da demanda de adolescentes, comprovação de atuação da OSC, plano de instalação, cotações de equipamentos e documentos institucionais. Reavaliar se Queimados estiver expressamente listado em nova chamada.", "Não enviar proposta de execução na Casa de Queimados nesta edição: a restrição territorial impede o enquadramento local."], "faperj33": ["A chamada apoia iniciativas de popularização da ciência no estado do Rio de Janeiro, conforme modalidades do edital. A seleção depende do mérito científico, capacidade da equipe e enquadramento institucional; os recursos ficam vinculados ao plano aprovado.", "Propor uma mostra de inovação da Baixada com oficinas de robótica, jogos e IA, experimentos, formação de professores e divulgação dos resultados. A Casa entra como espaço de extensão e articulação comunitária.", "Identificar pesquisador responsável e instituição fluminense, definir categoria, currículo, cronograma de ações, público, orçamento e cartas de parceria. Conferir valores e itens financiáveis na versão oficial.", "Edição encerrada. Preparar proposta-base para eventual nova edição, sem assumir data ou teto de recursos."], "snct26": ["O apoio é direcionado a eventos e atividades de divulgação científica durante a Semana Nacional de Ciência e Tecnologia. As ações devem ser gratuitas e abertas à comunidade, presenciais ou híbridas, conforme a chamada.", "Organizar uma semana com estações de robótica, experimentos, demonstrações de IA e programação de jogos para escolas e moradores. A Casa mobiliza o território e registra atividades; a instituição habilitada coordena a proposta.", "Preparar agenda diária, estimativa de público, acessibilidade, plano de divulgação, parceiros, equipe e orçamento por atividade. Confirmar o tema nacional, datas e requisitos do coordenador quando houver nova chamada.", "Resultados da edição 2026 já publicados. A próxima edição não está garantida."], "snct25": ["É uma edição histórica do financiamento de ações públicas de popularização da ciência. Serve como referência para entender a lógica de seleção, organização do evento e prestação de contas, não como inscrição vigente.", "Usar a experiência de oficinas e eventos da Casa para montar um programa anual de divulgação científica com escolas e parceiros universitários. Comparar a edição de 2025 com a de 2026 antes de definir o projeto.", "Arquivar regulamento, anexos e resultados históricos; montar programação modular, evidências de edições anteriores e lista de parceiros. Revisar tudo quando a próxima chamada for publicada.", "Não reutilizar valores, datas ou condições históricas como se fossem atuais."], "feiras26": ["A chamada financia planos de ação bienais para fortalecer feiras e mostras científicas em âmbito municipal, estadual/distrital ou nacional. As atividades se estendem ao longo do ano letivo, em vez de se limitar ao dia da feira.", "Propor um circuito de ciência e robótica para escolas de Queimados: formação de professores, acompanhamento de projetos de alunos, mostras preparatórias e feira final. A Casa pode ser polo de oficinas e apoio técnico.", "Articular Secretaria de Educação e instituição habilitada; definir plano de dois anos, escolas participantes, metodologia de iniciação científica, calendário, acessibilidade e avaliação. Consultar o modelo estruturado e retificações no portal.", "A edição já teve resultados. Não confundir com chamada de eventos nacionais; aqui a escala municipal é prevista, mas a habilitação do proponente continua necessária."], "olimpiadas24": ["A chamada histórica fomenta olimpíadas científicas e atividades que aproximam estudantes da ciência. Seu foco é a estrutura de uma olimpíada que satisfaça o alcance e as condições previstas, e não uma turma comum de robótica.", "A Casa pode ser polo de preparação de estudantes, apoiar inscrições de escolas e realizar atividades de treinamento para olimpíadas reconhecidas. Uma proposta de organização própria precisa atender à escala prevista.", "Preparar plano pedagógico, participação de escolas, regulamento da competição, critérios de avaliação, logística e instituição acadêmica parceira. Verificar público escolar e regras da próxima chamada.", "A edição de 2024 está encerrada; o treinamento local não implica elegibilidade como organizador financiado."], "mds26": ["O credenciamento busca iniciativas de inclusão socioeconômica, com formação e apoio a pessoas inscritas no CadÚnico. Credenciamento não equivale a contratação imediata ou repasse automático; os termos específicos determinam a execução.", "Estruturar percurso de inclusão produtiva com oficinas de empreendedorismo, orientação financeira, marketing digital e mentoria. Articular assistência social municipal para encaminhamento legítimo do público.", "Documentar experiência, capacidade operacional, plano de atendimento, critérios territoriais, indicadores de renda e continuidade. Verificar regras de acesso ao CadÚnico e proteção de dados pessoais.", "A seleção está encerrada e a elegibilidade territorial e institucional precisa ser confirmada em nova edição."], "bndes5": ["O quinto ciclo foi uma edição temática da iniciativa BNDES Periferias, voltada ao fortalecimento de mulheres. O modelo de apoio deve ser verificado no regulamento desse ciclo; não presumir as mesmas condições do sexto.", "Desenvolver projeto do Elas Empreendem com formação digital, redes de apoio, conexão a mercados e acompanhamento de renda de mulheres periféricas.", "Mapear empreendedoras, comprovar experiência anterior, consolidar indicadores, orçamento e possíveis instituições articuladoras. Usar resultados da edição anterior para entender perfis selecionados.", "Edição encerrada. Monitorar o programa sem assumir que a próxima chamada terá o mesmo tema."], "fundo26": ["O Fundo Brasil seleciona projetos de fortalecimento de organizações e coletivos que atuam na defesa de direitos humanos. O apoio é orientado à missão e à capacidade de atuação, não a qualquer atividade de assistência ou cursos.", "Se houver atuação comprovada nessa agenda, propor cidadania digital para grupos vulnerabilizados, com apoio ao acesso a direitos, encaminhamento e organização comunitária. A atividade tecnológica deve servir ao objetivo de direitos.", "Reunir histórico de defesa de direitos, diagnóstico de violações, metodologia, participação das comunidades, governança e orçamento. Conferir se o proponente precisa de formalização ou organização parceira.", "Apenas oferecer cursos gratuitos não comprova aderência à defesa de direitos humanos."], "digital26": ["O apoio é destinado ao fortalecimento de organizações que defendem direitos no ambiente digital, especialmente incidência sobre tecnologias e plataformas e litigância estratégica. Os tetos variam por eixo e não são cumulativos automaticamente.", "Trabalhar com entidade experiente em direitos digitais para diagnosticar barreiras e violações na Baixada, promover educação crítica e produzir subsídios para incidência sobre plataformas. Cursos de segurança digital podem ser complementares.", "Definir eixo, problema de direitos, estratégia de incidência, experiência comprovável, parceiros especializados, plano de proteção de participantes e orçamento. Verificar regras de litigância e documentação da chamada.", "Aulas de informática ou proteção de senhas, isoladamente, não satisfazem o objetivo regulatório do edital. Edição encerrada."], "labora26": ["O Labora apoia organizações e grupos que fortalecem direitos de trabalhadores informais e precarizados. Os recursos dependem do eixo e de uma proposta orientada à defesa de direitos e organização coletiva.", "Articular grupos de trabalhadoras informais do território para formação sobre direitos, proteção social, riscos das plataformas e apoio coletivo. Ferramentas digitais podem apoiar organização e acesso a informações.", "Comprovar vínculo com trabalhadores, participação deles na formulação, diagnóstico de direitos, parcerias, metas e orçamento. Conferir valores e despesas por eixo.", "Empreendedorismo individual e empregabilidade, sem componente efetivo de defesa de direitos, são insuficientes."], "renner26": ["O instituto seleciona projetos de inclusão socioprodutiva de mulheres de baixa renda. O apoio é vinculado a um plano de trabalho e deve respeitar o recorte temático do edital, inclusive eventual vínculo com a cadeia da moda.", "Adaptar o Elas Empreendem para fortalecer negócios de mulheres em setores efetivamente abrangidos: gestão, precificação, fotografia de produtos, vendas digitais, mentoria e conexão a mercados.", "Preparar evidências de experiência com mulheres de baixa renda, critérios de seleção, parceiros, plano de acompanhamento da renda, orçamento e documentação da OSC. Conferir requisitos setoriais e de contrapartida.", "Edição encerrada. Não presumir que todo curso de empreendedorismo se enquadra; conferir regulamento integral da próxima edição."], "estacao25": ["O chamamento de 2025 selecionou propostas para implementação da Estação Juventude em equipamentos públicos elegíveis. É uma política de atendimento a jovens; a gestão municipal deve observar o instrumento de parceria e o plano de execução.", "A Prefeitura pode articular um Centro de Referência de Juventude ou CEU elegível e incluir a Casa como apoio para formação digital, orientação profissional e atividades de cidadania.", "Confirmar enquadramento do equipamento, titularidade e infraestrutura, responsável municipal, plano de juventude, metas, orçamento e capacidade de manter o serviço. Conferir regras de convênio.", "Não está comprovado que a Casa seja equipamento habilitado. O edital de 2025 está fechado."], "estacao24": ["A edição de 2024 é referência histórica de seleção de equipamentos públicos para políticas de juventude. A oportunidade depende da natureza do equipamento, do proponente público e das condições do instrumento.", "Mapear equipamentos municipais que possam integrar atendimento de juventude e articular formação tecnológica com a Casa, sem confundir o local da atividade com a instituição proponente.", "Reunir inventário de espaços, políticas municipais de juventude, equipes e histórico de atendimento. Comparar com o chamamento de 2025 para preparar eventual nova edição.", "Não há inscrição vigente nesta edição; número de vagas e regras futuras podem mudar."], "pontos26": ["O edital estadual da Cultura Viva/PNAB apoia iniciativas culturais que atendam às condições de certificação e atuação cultural. O financiamento tem finalidade cultural e não é um recurso geral de tecnologia.", "Se o Vielas comprovar atuação cultural habilitada, elaborar oficinas de audiovisual, jogos autorais, memória digital e produção cultural comunitária, com participação de artistas e moradores.", "Verificar certificação Cultura Viva, tempo de existência e atuação, portfólio cultural, equipe, plano de trabalho e despesas. Separar evidências de cultura das de capacitação tecnológica geral.", "Não há confirmação da certificação do Vielas; a edição está encerrada."], "pontoes26": ["Pontões de Cultura têm papel de articulação e apoio a redes de Pontos de Cultura, com formação, intercâmbio e mobilização. O valor anual cadastrado refere-se à modalidade da chamada, não à verba de uma oficina isolada.", "Integrar uma rede cultural liderada por Pontão habilitado e oferecer formação em audiovisual e tecnologia criativa a vários grupos comunitários.", "Mapear pontos culturais, parceiro líder, governança da rede, plano de formação, alcance territorial, indicadores e orçamento. Verificar certificação e condições do instrumento.", "A Casa não é automaticamente um Pontão. Priorizar parceria com organização que comprove o enquadramento."], "pollination": ["O programa internacional concede pequenas doações para iniciativas comunitárias genuinamente voluntárias. A seleção depende de critérios de orçamento, ausência de equipe remunerada e demais regras do financiador.", "Somente um projeto voluntário realmente independente, de escala pequena e com finalidade comunitária poderia avaliar candidatura; por exemplo, uma atividade gratuita pontual de acesso digital.", "Conferir orçamento total do projeto e da organização, ausência de pessoal remunerado e regras de despesas e recebimento. Descrever claramente a equipe e o caráter voluntário.", "Não usar o CNPJ ou a equipe remunerada da Casa para fingir enquadramento. A operação atual não é recomendada para esta oportunidade."], "steam26": ["O prêmio reconhece práticas STEAM em escolas públicas conforme regulamento. Premiação não é necessariamente um edital para custear a criação de um projeto; em geral depende de uma experiência educacional demonstrável.", "Apoiar professores de uma escola municipal na execução de um projeto interdisciplinar de robótica ou sustentabilidade, deixando o protagonismo e a inscrição com a escola elegível.", "Registrar processo pedagógico, aprendizagem, participação dos alunos, evidências do projeto, autorizações e resultados. Conferir categorias, período elegível e regras da edição.", "Não inscrever a Casa como se fosse escola pública. Edição histórica."], "lelia26": ["O CNPq fomenta produção de conhecimento científico sobre desigualdades étnico-raciais. O apoio exige uma proposta de pesquisa com metodologia, relevância científica e liderança habilitada, não a simples oferta de cursos.", "Articular estudo com pesquisadores sobre acesso a tecnologia e oportunidades educacionais na Baixada, com métodos de pesquisa adequados. A Casa pode contribuir com experiência de campo e extensão.", "Definir questão científica, parceiro e coordenador, metodologia, orçamento, plano de dados e avaliação ética quando aplicável. Conferir linha e qualificação exigidas e prazo atualizado.", "Não presumir que dados de alunos possam ser repassados sem base legal e proteção adequada. A participação depende de proponente acadêmico habilitado."], "cmdca23": ["Chamamentos do CMDCA podem selecionar projetos para promoção e defesa dos direitos de crianças e adolescentes. Este instrumento de Queimados foi revogado e serve apenas para entender a política local.", "Preparar para eventual novo chamamento uma proposta de cidadania digital, robótica e jogos educativos para crianças e adolescentes, com proteção integral e envolvimento familiar.", "Verificar registro no CMDCA, estatuto, certidões, experiência de atendimento, plano de trabalho, proteção de menores e orçamento. Consultar o conselho e o Diário Oficial por novas chamadas.", "Revogação impede qualquer inscrição pelo edital de 2023; não existe reabertura presumida."], "crc24": ["O edital histórico selecionou organizações para operar Centros de Recondicionamento de Computadores. Um CRC recebe, tria, recupera e destina equipamentos, além de promover formação; é uma função diferente de receber computadores como PID.", "Avaliar um laboratório de manutenção e reaproveitamento de eletrônicos com técnicos, segurança operacional, gestão de resíduos e formação profissional, possivelmente em parceria com CRC existente.", "Mapear infraestrutura, equipe especializada, fluxo logístico, destinação ambiental, capacidade de armazenamento, plano de formação e regularidade da OSC. Consultar requisitos técnicos de futura seleção.", "Receber computadores não habilita automaticamente a Casa como CRC. A edição de 2024 está encerrada."], "impactarte": ["A oportunidade catalogada indica apoio a projetos sociais de OSCs com foco em impacto. O registro disponível é de uma rede de pesquisa e não substitui o regulamento ou formulário oficial do financiador.", "Desenvolver uma proposta de inclusão digital com teoria da mudança: acesso às aulas, competências adquiridas, conclusão e acompanhamento de emprego ou renda, com metas mensuráveis.", "Confirmar regulamento primário, disponibilidade da inscrição, CNPJ, governança, demonstrações financeiras, teoria da mudança, indicadores e orçamento. Solicitar esclarecimento oficial antes de protocolar.", "Não tratar o valor de referência ou o fluxo contínuo como confirmação de que o ciclo está recebendo propostas."]};
+
+// Curadoria revisada em 03/12/2026 a partir de portais oficiais; não equivale a integração automática.
+const additionalOpportunities: CuratedRecord[] = [
+  {
+    "id": "fep-cidades26",
+    "title": "FEP/CAIXA — PPP de iluminação pública e cidades inteligentes (1º ciclo)",
+    "agency": "Ministério das Cidades / CAIXA",
+    "theme": "Transformação digital urbana e modernização da gestão",
+    "value": "Apoio à estruturação",
+    "unit": "Estudos e modelagem de PPP, não repasse livre para obras",
+    "deadline": "2026-12-04",
+    "status": "open",
+    "profile": [
+      "municipal"
+    ],
+    "fit": "Prefeitura; requisitos municipais a validar",
+    "description": "Seleção federal de municípios interessados em estruturar parcerias para iluminação pública e serviços de cidades inteligentes.",
+    "action": "SEPEC: verificar imediatamente os requisitos, população, COSIP e capacidade de assumir obrigações; articular com iluminação pública e procuradoria. Inscrição pelo Portal Concessões CAIXA, se houver condições.",
+    "url": "https://www.gov.br/cidades/pt-br/assuntos/noticias-1/noticia-mcid-n-2433",
+    "year": 2026
+  },
+  {
+    "id": "faperj39-26",
+    "title": "FAPERJ 39/2026 — Infraestrutura dos polos CECIERJ/CEDERJ",
+    "agency": "FAPERJ",
+    "theme": "Infraestrutura de educação e tecnologia",
+    "value": "Consultar edital",
+    "unit": "Apoio à infraestrutura de polos específicos",
+    "deadline": "2026-12-10",
+    "status": "conditional",
+    "profile": [
+      "municipal"
+    ],
+    "fit": "Restrito a polos CECIERJ/CEDERJ; articulação a verificar",
+    "description": "Chamada publicada em 03/12/2026 para melhoria da infraestrutura de polos CECIERJ/CEDERJ.",
+    "action": "Verificar com a Fundação Cecierj se há polo habilitado ou parceiro na região e se existe uma demanda de infraestrutura compatível. A Casa não é automaticamente proponente.",
+    "url": "https://faperj.br/?id=28.5.7",
+    "year": 2026
+  },
+  {
+    "id": "faperj38-26",
+    "title": "FAPERJ 38/2026 — Apoio ao CECIERJ/CEDERJ",
+    "agency": "FAPERJ",
+    "theme": "Educação a distância e divulgação científica",
+    "value": "Consultar edital",
+    "unit": "Instituição estadual destinatária do programa",
+    "deadline": "2026-12-10",
+    "status": "conditional",
+    "profile": [
+      "municipal"
+    ],
+    "fit": "Instituição CECIERJ/CEDERJ; não inscrição direta da Casa",
+    "description": "Apoio à instituição estadual de educação superior a distância e divulgação científica, com submissão de 03 a 10/12/2026.",
+    "action": "Somente articular eventual colaboração institucional com a Fundação Cecierj. Não preparar proposta própria sem habilitação expressa.",
+    "url": "https://faperj.br/?id=28.5.7",
+    "year": 2026
+  },
+  {
+    "id": "faperj-infralab25",
+    "title": "FAPERJ 40/2025 — INFRALAB: ambientes de inovação e laboratórios compartilhados",
+    "agency": "FAPERJ",
+    "theme": "Laboratórios, empreendedorismo e inovação",
+    "value": "Consultar edital histórico",
+    "unit": "Infraestrutura de ambientes de inovação",
+    "deadline": "2026-03-06",
+    "status": "expired",
+    "profile": [
+      "municipal",
+      "osc"
+    ],
+    "fit": "Histórico; requisitos de ambiente de inovação a validar",
+    "description": "Fomento à infraestrutura de ambientes de inovação e laboratórios compartilhados para startups no RJ.",
+    "action": "Preparar diagnóstico de equipamentos e laboratórios, parcerias com ICTs e atendimento a startups para eventual nova edição. Não há reabertura confirmada.",
+    "url": "https://www.faperj.br/?id=930.7.4",
+    "year": 2025
+  },
+  {
+    "id": "faperj-hub25",
+    "title": "FAPERJ 04/2025 — HUB RJ STARTUP",
+    "agency": "FAPERJ",
+    "theme": "Empreendedorismo, tecnologia digital e ambientes de inovação",
+    "value": "Consultar edital histórico",
+    "unit": "Difusão de ambientes de inovação",
+    "deadline": "2025-05-30",
+    "status": "expired",
+    "profile": [
+      "municipal",
+      "osc"
+    ],
+    "fit": "Histórico; natureza do proponente a validar",
+    "description": "Programa estadual de apoio à difusão de ambientes de inovação em tecnologia digital.",
+    "action": "Mapear empresas e startups locais e estruturar parceiros para eventual edição futura; consultar requisitos do edital anterior.",
+    "url": "https://faperj.br/?id=28.5.7",
+    "year": 2025
+  },
+  {
+    "id": "faperj-eventos25",
+    "title": "FAPERJ 26/2025 — Organização de eventos científicos, tecnológicos e de inovação",
+    "agency": "FAPERJ",
+    "theme": "Ciência, tecnologia e divulgação científica",
+    "value": "Consultar edital histórico",
+    "unit": "Eventos no estado do RJ",
+    "deadline": "2026-01-22",
+    "status": "expired",
+    "profile": [
+      "municipal",
+      "osc"
+    ],
+    "fit": "Parceria acadêmica a avaliar em nova edição",
+    "description": "Edital estadual de apoio a eventos científicos, tecnológicos e de inovação, com prorrogação do prazo até 22/01/2026.",
+    "action": "Planejar feira de ciências, programação e robótica junto a uma instituição científica do RJ; acompanhar nova edição sem presumir data.",
+    "url": "https://faperj.br/?id=28.5.7",
+    "year": 2025
+  },
+  {
+    "id": "faperj-int26",
+    "title": "FAPERJ 26/2026 — Bolsa de Inovação Tecnológica (INT)",
+    "agency": "FAPERJ",
+    "theme": "Pesquisa aplicada, tecnologia e inovação",
+    "value": "Bolsas",
+    "unit": "Conforme modalidade e edital",
+    "deadline": "2026-11-26",
+    "status": "expired",
+    "profile": [
+      "municipal",
+      "osc"
+    ],
+    "fit": "Histórico; vinculação e requisitos do proponente a confirmar",
+    "description": "Chamada estadual para bolsa de inovação tecnológica; a submissão encerrou em 26/11/2026, segundo o cronograma oficial.",
+    "action": "Acompanhar próximas chamadas de bolsas em parceria com pesquisadores e empresas. Resultado preliminar previsto para 23/12/2026, não nova inscrição.",
+    "url": "https://faperj.br/?id=28.5.7",
+    "year": 2026
+  },
+  {
+    "id": "cnpq-38-26",
+    "title": "CNPq 38/2026 — Ciência, tecnologia e inovação contra violências de gênero",
+    "agency": "CNPq",
+    "theme": "Pesquisa, tecnologia e proteção de mulheres",
+    "value": "Consultar edital",
+    "unit": "Projetos de pesquisa",
+    "deadline": "2027-03-02",
+    "status": "conditional",
+    "profile": [
+      "municipal",
+      "osc"
+    ],
+    "fit": "Parceria com pesquisa científica; não fomento genérico de cursos",
+    "description": "Projetos de pesquisa voltados à prevenção e ao enfrentamento de violências de gênero e feminicídio.",
+    "action": "SEPEC e Casa: avaliar cooperação com universidade e rede municipal de proteção às mulheres para pesquisa aplicada, somente se houver projeto aderente e proponente habilitado.",
+    "url": "https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-38-2026/chamada-publica-cnpq-N-38-2026",
+    "year": 2026
+  },
+  {
+    "id": "cnpq-39-26",
+    "title": "CNPq/Embrapii 39/2026 — MAI/DAI para inovação",
+    "agency": "CNPq / Embrapii",
+    "theme": "Pesquisa aplicada, tecnologia e desenvolvimento econômico",
+    "value": "Consultar edital",
+    "unit": "Formação de mestres e doutores em pesquisa aplicada",
+    "deadline": "2027-02-12",
+    "status": "conditional",
+    "profile": [
+      "municipal"
+    ],
+    "fit": "Unidade Embrapii ou centro credenciado e empresas; parceria a validar",
+    "description": "Chamada aberta em 02/12/2026 para projetos de inovação em parceria com o setor empresarial, desenvolvidos em unidades e centros credenciados.",
+    "action": "SEPEC: mapear empresas e possíveis parceiros acadêmicos/Embrapii para demandas tecnológicas reais. Não apresentar a Casa ou Prefeitura como proponentes sem previsão no instrumento.",
+    "url": "https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-39-2026/chamada-publica-cnpq-N-39-2026",
+    "year": 2026
+  }
+];
+data.push(...additionalOpportunities.filter(record=>!data.some(existing=>existing.id===record.id)));
+sources.push(["Ministério das Cidades / FEP CAIXA","Federal · Projetos municipais e cidades inteligentes","https://www.gov.br/cidades/pt-br/assuntos/noticias-1/noticia-mcid-n-2433","Curadoria editorial · chamamento oficial"],["SECTI-RJ","Estadual · Ciência, tecnologia e inovação","https://www.secti.rj.gov.br/oportunidades","Portal oficial · consulta manual"]);
