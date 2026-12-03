@@ -1,3 +1,4 @@
+import { stages, checklist, storageKey, parseWorkspace, track, nextTask, type Tracked, type Stage } from "./workspace.js";
 import { assessOpportunity, profiles } from "./institutional-triage.js";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Link, Route, Routes } from "react-router";
@@ -67,6 +68,9 @@ function formatUpdate(date: string): string {
 }
 
 export function HomePage() {
+  const [tracked, setTracked] = useState<Tracked[]>(() => { try { return parseWorkspace(localStorage.getItem(storageKey)); } catch { return []; } });
+  const [storageError, setStorageError] = useState(false);
+  function saveWorkspace(rows: Tracked[]) { try { localStorage.setItem(storageKey, JSON.stringify(rows)); setTracked(rows); setStorageError(false); } catch { setStorageError(true); } }
   const [query, setQuery] = useState("");
   const [agency, setAgency] = useState("");
   const [draftQuery, setDraftQuery] = useState("");
@@ -122,6 +126,7 @@ export function HomePage() {
         </div>
         {dashboard.data && <p className="source-status">Fonte Transferegov · sincronização: <strong>{dashboard.data.syncStatus}</strong>{dashboard.data.coverage && !dashboard.data.coverage.exhaustive ? " · cobertura histórica parcial" : ""}</p>}
       </section>
+      <section className="dashboard" aria-labelledby="workspace-title"><h2 id="workspace-title">Central de candidaturas</h2><p className="source-caveat">Acompanhamento neste navegador, sem compartilhamento entre usuários. Não inclua documentos ou informações sensíveis.</p>{storageError && <p role="alert">Não foi possível salvar neste navegador.</p>}{tracked.length === 0 && <p>Nenhuma oportunidade acompanhada. Selecione uma oportunidade na busca abaixo.</p>}<div className="opportunity-list">{tracked.map(row => <article className="opportunity-card" key={row.id}><h3>{row.title}</h3><p>Prazo registrado: {formatDate(row.deadline)} — confira a fonte atualizada.</p><label>Etapa <select value={row.stage} onChange={e => saveWorkspace(tracked.map(r => r.id === row.id ? {...r, stage: e.target.value as Stage} : r))}>{stages.map(stage => <option key={stage}>{stage}</option>)}</select></label><p><strong>Próxima ação:</strong> {nextTask(row)}</p><details><summary>Checklist preliminar ({new Set(row.completed).size}/{checklist.length})</summary>{checklist.map((task,i) => <div key={task}><label><input type="checkbox" checked={row.completed.includes(i)} onChange={e => saveWorkspace(tracked.map(r => r.id === row.id ? {...r, completed: e.target.checked ? [...r.completed,i] : r.completed.filter(n => n !== i)} : r))}/>{task}</label></div>)}</details><button type="button" className="refresh-button" onClick={() => saveWorkspace(tracked.filter(r => r.id !== row.id))}>Remover acompanhamento</button></article>)}</div></section>
       <section className="opportunities" aria-labelledby="opportunities-title">
         <div className="section-heading">
           <div>
@@ -160,6 +165,7 @@ export function HomePage() {
               {item.eligibilityCriteria && <p className="criteria">Critérios publicados: {item.eligibilityCriteria}</p>}
               <p className="profile-note">Perfil de análise: {institution === "sepec" ? "Prefeitura / SEPEC" : institution === "vielas" ? "Instituto Vielas" : "todas as instituições"}. Isso não confirma elegibilidade.</p>
               <details className="criteria"><summary>Como aproveitar esta oportunidade?</summary><p>Triagem preliminar por palavras do título; não substitui o edital nem comprova elegibilidade.</p>{profiles.map(profile => { const analysis = assessOpportunity(item, profile.id); return <section key={profile.id} className="profile-note"><h4>{analysis.profile}</h4><p><strong>{analysis.thematic}</strong>{analysis.matches.length ? ` — ${analysis.matches.join(", ")}` : ""}</p><p>Enquadramento jurídico: {analysis.legal}.</p><p>Possível proponente: {analysis.proponent}</p><p>Próxima ação: {analysis.nextAction}</p></section>; })}<p><strong>Dados ainda não extraídos do instrumento:</strong> {assessOpportunity(item, "casa").missing.join("; ")}.</p></details>
+              <button type="button" className="refresh-button" disabled={tracked.some(r => r.id === item.id)} onClick={() => saveWorkspace(track(tracked, {id:item.id,title:item.title,deadline:item.deadline}))}>{tracked.some(r => r.id === item.id) ? "Em acompanhamento" : "Acompanhar oportunidade"}</button>
               <p className="source-freshness">Registro revisto em {formatUpdate(item.updatedAt)}.</p>
               <a className="official-link" href={item.officialUrl} target="_blank" rel="noreferrer">Abrir consulta técnica na API oficial <span aria-hidden="true">↗</span></a>
             </article>
