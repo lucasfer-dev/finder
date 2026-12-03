@@ -20,5 +20,9 @@ describe("HomePage", () => {
     expect(html).toContain("Oportunidades abertas");
     expect(html).toContain("Consultando programas com prazo aberto na fonte oficial");
     expect(html).not.toContain("Edital fictício");
+    expect(html).toContain("Oportunidades recomendadas");
+    expect(html).toContain("Próximos prazos");
+    expect(html).toContain("Programas oficiais abertos");
+    expect(html).toContain("Ir ao conteúdo");
   });
 });
