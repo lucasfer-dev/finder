@@ -1,3 +1,4 @@
+/* global Deno */
 import { handleTransferegovSync } from "./sync.ts";
 import { supabaseRequest } from "./supabase.ts";
 const env={SUPABASE_URL:Deno.env.get("SUPABASE_URL"),SUPABASE_SERVICE_ROLE_KEY:Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")};
