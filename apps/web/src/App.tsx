@@ -1,3 +1,4 @@
+import { assessOpportunity, profiles } from "./institutional-triage.js";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Link, Route, Routes } from "react-router";
 import { useQuery } from "@tanstack/react-query";
@@ -96,10 +97,11 @@ export function HomePage() {
         <p className="eyebrow">SEPEC · Queimados, RJ</p>
         <h1 id="welcome-title">Oportunidades que não podem passar despercebidas.</h1>
         <p className="intro">
-          Um lugar para encontrar editais, acompanhar prazos e organizar oportunidades
-          para a Prefeitura e o Instituto Vielas.
+          Uma central para identificar financiamento, avaliar oportunidades e organizar os próximos passos
+          para a Casa da Inovação, Prefeitura / SEPEC e Instituto Vielas.
         </p>
       </section>
+      <section className="dashboard" aria-label="Perfis institucionais"><h2>Necessidades institucionais</h2><p className="source-caveat">Perfis iniciais de triagem, baseados nas áreas indicadas pela equipe; competências e proponentes ainda exigem validação.</p><div className="metric-grid">{profiles.map(profile => <article className="metric-card" key={profile.id}><strong>{profile.name}</strong><p>{profile.themes.join(" · ")}</p><button className="refresh-button" type="button" onClick={() => { setDraftQuery(profile.themes[0]); setQuery(profile.themes[0]); setAgency(""); setDraftAgency(""); setInstitution("all"); setPage(1); }}>Buscar {profile.themes[0]}</button></article>)}</div></section>
       <section className="dashboard" aria-labelledby="dashboard-title">
         <div className="dashboard-heading"><div><p className="eyebrow">Visão geral · dados persistidos</p><h2 id="dashboard-title">Painel de oportunidades</h2></div>
           {dashboard.data?.updatedAt && <span className="dashboard-updated">Atualizado {formatUpdate(dashboard.data.updatedAt)}{dashboard.data.stale ? " · desatualizado" : ""}</span>}
@@ -157,6 +159,7 @@ export function HomePage() {
               </dl>
               {item.eligibilityCriteria && <p className="criteria">Critérios publicados: {item.eligibilityCriteria}</p>}
               <p className="profile-note">Perfil de análise: {institution === "sepec" ? "Prefeitura / SEPEC" : institution === "vielas" ? "Instituto Vielas" : "todas as instituições"}. Isso não confirma elegibilidade.</p>
+              <details className="criteria"><summary>Como aproveitar esta oportunidade?</summary><p>Triagem preliminar por palavras do título; não substitui o edital nem comprova elegibilidade.</p>{profiles.map(profile => { const analysis = assessOpportunity(item, profile.id); return <section key={profile.id} className="profile-note"><h4>{analysis.profile}</h4><p><strong>{analysis.thematic}</strong>{analysis.matches.length ? ` — ${analysis.matches.join(", ")}` : ""}</p><p>Enquadramento jurídico: {analysis.legal}.</p><p>Possível proponente: {analysis.proponent}</p><p>Próxima ação: {analysis.nextAction}</p></section>; })}<p><strong>Dados ainda não extraídos do instrumento:</strong> {assessOpportunity(item, "casa").missing.join("; ")}.</p></details>
               <p className="source-freshness">Registro revisto em {formatUpdate(item.updatedAt)}.</p>
               <a className="official-link" href={item.officialUrl} target="_blank" rel="noreferrer">Abrir consulta técnica na API oficial <span aria-hidden="true">↗</span></a>
             </article>
