@@ -1,0 +1,20 @@
+-- Institutional workspace; membership is provisioned only by an administrator.
+create table public.radar_institutions (id text primary key check(id in ('casa','sepec','vielas')),name text not null);
+insert into public.radar_institutions(id,name) values ('casa','Casa da Inovação Ziraldo'),('sepec','Prefeitura de Queimados / SEPEC'),('vielas','Instituto Vielas');
+create table public.radar_members (institution_id text references public.radar_institutions(id) on delete cascade,user_id uuid references auth.users(id) on delete cascade,role text not null check(role in ('viewer','editor','admin')),primary key(institution_id,user_id));
+create table public.radar_records (id uuid primary key default gen_random_uuid(),institution_id text not null references public.radar_institutions(id),kind text not null check(kind in ('need','project','application','task','document','partner','draft')),title text not null check(char_length(title) between 1 and 250),body text not null default '' check(char_length(body)<=30000),status text not null default 'pending' check(status in ('pending','active','review','done','archived')),due_date date,created_by uuid not null default auth.uid() references auth.users(id),created_at timestamptz not null default now());
+create index radar_records_institution_kind on public.radar_records(institution_id,kind,created_at desc);
+create index radar_members_user on public.radar_members(user_id);
+alter table public.radar_institutions enable row level security;
+alter table public.radar_members enable row level security;
+alter table public.radar_records enable row level security;
+revoke all on public.radar_institutions,public.radar_members,public.radar_records from anon,authenticated;
+grant select on public.radar_institutions,public.radar_members,public.radar_records to authenticated;
+grant insert on public.radar_records to authenticated;
+grant update(title,body,status,due_date) on public.radar_records to authenticated;
+grant all on public.radar_institutions,public.radar_members,public.radar_records to service_role;
+create policy member_self on public.radar_members for select to authenticated using(user_id=(select auth.uid()));
+create policy institutions_visible on public.radar_institutions for select to authenticated using(exists(select 1 from public.radar_members m where m.institution_id=radar_institutions.id and m.user_id=(select auth.uid())));
+create policy records_visible on public.radar_records for select to authenticated using(exists(select 1 from public.radar_members m where m.institution_id=radar_records.institution_id and m.user_id=(select auth.uid())));
+create policy records_insert on public.radar_records for insert to authenticated with check(created_by=(select auth.uid()) and exists(select 1 from public.radar_members m where m.institution_id=radar_records.institution_id and m.user_id=(select auth.uid()) and m.role in ('editor','admin')));
+create policy records_update on public.radar_records for update to authenticated using(exists(select 1 from public.radar_members m where m.institution_id=radar_records.institution_id and m.user_id=(select auth.uid()) and m.role in ('editor','admin'))) with check(exists(select 1 from public.radar_members m where m.institution_id=radar_records.institution_id and m.user_id=(select auth.uid()) and m.role in ('editor','admin')));
