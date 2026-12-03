@@ -1,5 +1,5 @@
-import { data } from "../apps/web/src/curation";
-import { assessOpportunity, profiles, type ProfileId } from "../apps/web/src/institutional-triage";
+import { data } from "../apps/web/src/curation.js";
+import { assessOpportunity, profiles, type ProfileId } from "../apps/web/src/institutional-triage.js";
 const normalize=(s:string)=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 type LiveOpportunity={id:string;title:string;agency:string|null;deadline:string|null;officialUrl:string;eligibilityCriteria:string|null;sourceName:string;programCode:string|null};
 async function catalog():Promise<{opportunities:LiveOpportunity[];coverage:unknown;updatedAt:string;cacheStatus:string}|null>{
