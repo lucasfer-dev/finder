@@ -196,3 +196,26 @@ const additionalOpportunities: CuratedRecord[] = [
 ];
 data.push(...additionalOpportunities.filter(record=>!data.some(existing=>existing.id===record.id)));
 sources.push(["Ministério das Cidades / FEP CAIXA","Federal · Projetos municipais e cidades inteligentes","https://www.gov.br/cidades/pt-br/assuntos/noticias-1/noticia-mcid-n-2433","Curadoria editorial · chamamento oficial"],["SECTI-RJ","Estadual · Ciência, tecnologia e inovação","https://www.secti.rj.gov.br/oportunidades","Portal oficial · consulta manual"]);
+
+// Anúncio oficial confirmado em 04/12/2026; instrumento integral ainda não localizado.
+data.push({
+  "id": "ceperj-faperj-indicadores26",
+  "title": "CEPERJ / FAPERJ — Programa de Apoio à Produção de Indicadores Estratégicos do Estado do RJ",
+  "agency": "CEPERJ / FAPERJ / SECTI-RJ",
+  "theme": "Inteligência artificial, dados, pesquisa aplicada e gestão pública",
+  "value": "Bolsas de pesquisa anunciadas; valores não confirmados",
+  "unit": "Regulamento integral não localizado em 04/12/2026",
+  "deadline": null,
+  "status": "verify",
+  "profile": [
+    "municipal"
+  ],
+  "fit": "Parceria com pesquisadores e instituições de pesquisa; habilitação ainda não verificada",
+  "description": "O lançamento do programa ocorreu em 01/12/2026 na UERJ. Abrange observatório de indicadores estratégicos, laboratório de desenvolvimento de indicadores e inteligência artificial corporativa. O anúncio oficial não confirma prazo de inscrição, valores ou requisitos completos.",
+  "action": "SEPEC: avaliar parceria com instituição de pesquisa, incluindo UFRRJ, para indicadores territoriais e dados de gestão de Queimados. Casa: verificar eventual colaboração em soluções tecnológicas e IA. Solicitar o instrumento integral à CEPERJ/FAPERJ antes de propor participação; não presumir elegibilidade.",
+  "url": "https://www.secti.rj.gov.br/noticias/secti-rj-firma-acordo-de-cooperacao-com-ceperj-para-a-producao-de-indicadores-estrategicos-do-estado-do-rio",
+  "year": 2026
+});
+linkKinds["ceperj-faperj-indicadores26"]="Anúncio oficial da SECTI-RJ; regulamento pendente de localização";
+eligibilityData["ceperj-faperj-indicadores26"]=["verify","Parceria acadêmica a verificar","O anúncio aproxima pesquisadores e instituições de pesquisa da gestão estadual. Os requisitos jurídicos dependem do edital integral.","Indicadores para planejamento municipal e soluções de IA aplicadas a serviços públicos.","Não há prazo, valor por bolsa nem proponente habilitado confirmados no anúncio.","https://www.uerj.br/noticia/ceperj-lanca-na-uerj-plataformas-e-edital-voltados-ao-desenvolvimento-do-estado-do-rio-de-janeiro/"];
+sources.push(["CEPERJ","Estadual · Pesquisa, dados e gestão pública","https://www.rj.gov.br/ceperj/","Portal oficial · consulta editorial"]);
