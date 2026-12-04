@@ -219,3 +219,153 @@ data.push({
 linkKinds["ceperj-faperj-indicadores26"]="Anúncio oficial da SECTI-RJ; regulamento pendente de localização";
 eligibilityData["ceperj-faperj-indicadores26"]=["verify","Parceria acadêmica a verificar","O anúncio aproxima pesquisadores e instituições de pesquisa da gestão estadual. Os requisitos jurídicos dependem do edital integral.","Indicadores para planejamento municipal e soluções de IA aplicadas a serviços públicos.","Não há prazo, valor por bolsa nem proponente habilitado confirmados no anúncio.","https://www.uerj.br/noticia/ceperj-lanca-na-uerj-plataformas-e-edital-voltados-ao-desenvolvimento-do-estado-do-rio-de-janeiro/"];
 sources.push(["CEPERJ","Estadual · Pesquisa, dados e gestão pública","https://www.rj.gov.br/ceperj/","Portal oficial · consulta editorial"]);
+
+// Curadoria de 04/12/2026: anúncios e páginas dos próprios responsáveis. Não representa elegibilidade confirmada.
+const decemberOpportunities: CuratedRecord[] = [
+  {
+    "id": "amplifica-fin26",
+    "title": "Amplifica Educação Financeira — seleção nacional de soluções",
+    "agency": "Fin / ABBC / ACREFI / Febraban / Zetta / Artemisia",
+    "theme": "Educação financeira, inclusão digital e empreendedorismo",
+    "value": "Até R$ 500 mil por solução",
+    "unit": "Apoio não reembolsável e acompanhamento técnico; até 12 soluções",
+    "deadline": "2026-12-04",
+    "status": "conditional",
+    "profile": [
+      "osc"
+    ],
+    "fit": "Solução existente e proponente elegível; prazo encerra hoje",
+    "description": "Apoio nacional para escalar soluções de educação e cidadania financeiras para públicos vulneráveis. Inclui gestão de caixa de microempreendedores, segurança digital e autonomia financeira feminina.",
+    "action": "Verificar imediatamente se o Elas Empreendem já executa uma solução comprovável de educação financeira e se uma entidade elegível pode inscrevê-la. Ideias novas e inscrição direta da Prefeitura não estão entre os perfis anunciados. Confirmar horário e formulário no edital.",
+    "url": "https://amplificaeduca.com.br/",
+    "year": 2026
+  },
+  {
+    "id": "fenae005-26",
+    "title": "Fenae — Edital 005 de Responsabilidade Social",
+    "agency": "Fenae / Apcefs / Moradia e Cidadania",
+    "theme": "Empreendedorismo feminino, educação e inclusão produtiva",
+    "value": "Não informado no anúncio público",
+    "unit": "Projetos de março de 2027 a dezembro de 2028",
+    "deadline": "2027-01-22",
+    "status": "conditional",
+    "profile": [
+      "osc"
+    ],
+    "fit": "Inscrição futura (14/12/2026); execução por Apcefs e Moradia e Cidadania",
+    "description": "Seleção de projetos de educação, inclusão produtiva, empoderamento de mulheres e meninas e segurança alimentar. Todos devem incluir ações de autonomia feminina e prevenção à violência.",
+    "action": "Articular com Apcef/RJ e coordenação estadual da Moradia e Cidadania para avaliar o Elas Empreendem. As propostas são executadas conjuntamente por essas instituições; não é inscrição direta da Casa. Inscrições de 14/12/2026 a 22/01/2027; solicitar edital e planilhas aos parceiros.",
+    "url": "https://www.fenae.org.br/portal/fenae-portal/fenae-lanca-edital-005-para-apoiar-projetos-de-transformacao-social-em-todo-o-pais-8A80808EA1CD478E01A2331B20C07491-00.htm",
+    "year": 2026
+  },
+  {
+    "id": "labora27",
+    "title": "Labora 2027 — Fortalecendo trabalhadores informais na luta por direitos",
+    "agency": "Fundo Brasil de Direitos Humanos",
+    "theme": "Empreendedorismo, trabalho digno e inclusão produtiva",
+    "value": "R$ 50 mil a R$ 100 mil por proposta",
+    "unit": "Até 25 apoios de até 12 meses; condições específicas por eixo",
+    "deadline": "2027-02-05",
+    "status": "conditional",
+    "profile": [
+      "osc"
+    ],
+    "fit": "Somente organizações, coletivos e movimentos sociais elegíveis; governo excluído",
+    "description": "Apoio a organizações brasileiras que defendem direitos de trabalhadores informais e precarizados, proteção social e trabalho digno. Cursos de empreendedorismo isolados não atendem automaticamente ao objeto.",
+    "action": "Verificar se existe uma organização social parceira com atuação comprovada em direitos do trabalho e participação do público-alvo. A Prefeitura não pode concorrer. Inscrição até 05/02/2027 às 18h de Brasília; tira-dúvidas em 19/01.",
+    "url": "https://www.fundobrasil.org.br/edital/edital-fortalecendo-trabalhadores-informais-na-luta-por-direitos-2027/",
+    "year": 2026
+  },
+  {
+    "id": "glocal16-27",
+    "title": "Glocal Aceleradora — 16º ciclo de aceleração de projetos sociais",
+    "agency": "Glocal Aceleradora",
+    "theme": "Inovação social, educação, empreendedorismo e gestão de projetos",
+    "value": "Aceleração gratuita",
+    "unit": "Bolsa de 100% para participação; não é promessa de repasse financeiro",
+    "deadline": "2027-02-10",
+    "status": "conditional",
+    "profile": [
+      "osc"
+    ],
+    "fit": "Projeto em funcionamento, três responsáveis e disponibilidade de 6h semanais",
+    "description": "Formação e mentoria em estratégia, gestão jurídica e contábil, comunicação e captação para iniciativas sociais existentes. Organizações de fora de SP podem acompanhar online.",
+    "action": "Avaliar projeto social parceiro já em execução, com três responsáveis disponíveis. Confirmar no edital a natureza institucional aceita antes de inscrever. Inscrição até 23h59 de 10/02/2027; aceleração de março a julho.",
+    "url": "https://aceleradora.glocal.org.br/acelerados",
+    "year": 2026
+  },
+  {
+    "id": "cnpq-capes30-26",
+    "title": "CNPq/CAPES 30/2026 — MAI/DAI",
+    "agency": "CNPq / CAPES",
+    "theme": "Pesquisa aplicada, inovação e desenvolvimento tecnológico",
+    "value": "Consultar chamada e modalidades de bolsas",
+    "unit": "Pesquisa acadêmica em parceria com empresas",
+    "deadline": "2026-12-11",
+    "status": "conditional",
+    "profile": [
+      "municipal",
+      "osc"
+    ],
+    "fit": "Universidade e empresas parceiras; não é captação municipal direta",
+    "description": "Apoia pesquisas de mestrado e doutorado voltadas à inovação em cooperação entre universidades e empresas. É uma chamada distinta da CNPq/Embrapii 39/2026.",
+    "action": "SEPEC: identificar universidade habilitada com proposta em preparação e empresas de Queimados com demandas tecnológicas concretas. Casa: avaliar colaboração como ambiente de articulação. Não presumir elegibilidade como proponente.",
+    "url": "https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-30-2026/chamada-publica-cnpq-N-30-2026",
+    "year": 2026
+  },
+  {
+    "id": "faperj-it27-26",
+    "title": "FAPERJ 27/2026 — Bolsa de Iniciação Tecnológica (IT)",
+    "agency": "FAPERJ",
+    "theme": "Tecnologia, formação de estudantes e ambientes promotores de inovação",
+    "value": "Bolsas; consultar edital",
+    "unit": "Iniciação tecnológica para graduação em projetos de PD&I",
+    "deadline": "2026-11-26",
+    "status": "expired",
+    "profile": [
+      "municipal",
+      "osc"
+    ],
+    "fit": "Histórico; verificar habilitação de ambiente promotor de inovação em próxima edição",
+    "description": "Programa de formação de graduandos em PD&I, com atuação em projetos de ICTs, IES, ambientes promotores de inovação e empresas de pequeno e médio porte.",
+    "action": "Preparar portfólio de projetos de inovação e articulação com universidades para futuras chamadas. Submissões encerradas; resultado preliminar previsto para 23/12/2026, não reabertura.",
+    "url": "https://faperj.br/?id=28.5.7",
+    "year": 2026
+  },
+  {
+    "id": "faperj-centelha12-26",
+    "title": "FAPERJ 12/2026 — Centelha 3 RJ",
+    "agency": "FAPERJ",
+    "theme": "Startups, empreendedorismo e inovação tecnológica",
+    "value": "Consultar instrumento histórico",
+    "unit": "Apoio à geração de empreendimentos inovadores",
+    "deadline": "2026-07-22",
+    "status": "expired",
+    "profile": [
+      "municipal",
+      "osc"
+    ],
+    "fit": "Histórico de seleção de empreendimentos; Casa como articuladora de potenciais participantes",
+    "description": "Programa de apoio a ideias e empreendimentos inovadores no RJ. O ingresso na primeira fase terminou em julho e a segunda fase encerrou em outubro.",
+    "action": "Mapear empreendedores e startups locais, oferecer preparação para próximas edições e acompanhar resultado final previsto para 17/12/2026. Não divulgar como inscrição aberta.",
+    "url": "https://faperj.br/?id=28.5.7",
+    "year": 2026
+  }
+];
+data.push(...decemberOpportunities.filter(record=>!data.some(existing=>existing.id===record.id)));
+
+linkKinds["amplifica-fin26"]="Portal oficial do programa e link para edital";
+linkKinds["fenae005-26"]="Anúncio oficial da Fenae; edital e formulários distribuídos aos parceiros";
+linkKinds["labora27"]="Edital integral publicado pelo Fundo Brasil";
+linkKinds["glocal16-27"]="Página oficial da seleção com edital e formulário";
+linkKinds["cnpq-capes30-26"]="Página oficial do CNPq com chamada e anexos";
+linkKinds["faperj-it27-26"]="Catálogo oficial FAPERJ com instrumento e cronograma";
+linkKinds["faperj-centelha12-26"]="Catálogo oficial FAPERJ com instrumento e cronograma";
+eligibilityData["amplifica-fin26"]=["partner","Entidade elegível parceira","Startups, instituições sem fins lucrativos, universidades e centros de pesquisa com solução existente.","Educação financeira digital e autonomia de empreendedoras.","Prazo em 04/12/2026; confirmar hora e comprovação de funcionamento.",""];
+eligibilityData["fenae005-26"]=["partner","Apcef e Moradia e Cidadania","Execução conjunta das instituições responsáveis. Inscrição começa 14/12/2026.","Ações de inclusão produtiva e educação com autonomia feminina.","Não há candidatura municipal direta confirmada; solicitar instrumento aos parceiros.",""];
+eligibilityData["labora27"]=["partner","Organização social ou coletivo elegível","Organizações governamentais são excluídas. Exige atuação e vínculo com trabalhadores informais.","Ações de direitos e proteção social vinculadas a trabalho digno.","Capacitação genérica não basta; verificar parceiro e requisitos completos.",""];
+eligibilityData["glocal16-27"]=["partner","Projeto social existente com equipe elegível","Três responsáveis e pelo menos seis horas por semana. Conferir instrumento.","Fortalecimento de iniciativas sociais e captação.","Aceleração gratuita não equivale a financiamento direto.",""];
+eligibilityData["cnpq-capes30-26"]=["partner","Universidade em parceria com empresas","Consultar chamada e anexos do CNPq para requisitos de coordenação.","Pesquisa aplicada a necessidades empresariais locais.","Casa e SEPEC não são automaticamente proponentes.",""];
+eligibilityData["faperj-it27-26"]=["verify","Ambiente de inovação ou parceiro acadêmico a validar","Edição encerrada em 26/11/2026.","Formação tecnológica e pesquisa aplicada.","Não há nova edição confirmada.","https://www.faperj.br/?id=1115.7.1"];
+eligibilityData["faperj-centelha12-26"]=["verify","Empreendedores; requisitos na edição futura","Inscrição de novas ideias encerrada em 22/07/2026.","Preparação de startups e empreendedores de Queimados.","Resultado não é reabertura de inscrições.",""];
+sources.push(["Amplifica Educação Financeira","Nacional · Educação financeira e inovação social","https://amplificaeduca.com.br/","Consulta editorial · programa oficial"],["Fenae","Nacional · Inclusão produtiva e educação","https://www.fenae.org.br/","Consulta editorial · portal oficial"],["Glocal Aceleradora","Nacional · Aceleração social","https://aceleradora.glocal.org.br/acelerados","Consulta editorial · seleção oficial"]);
