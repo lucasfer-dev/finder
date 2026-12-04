@@ -1,7 +1,7 @@
 import {
   fetchOpenTransferegovPrograms,
   type TransferegovSearchResult,
-} from "@radar/collectors/transferegov";
+} from "../../../../packages/collectors/src/transferegov.js";
 
 interface EdgeCache {
   match(request: Request | string): Promise<Response | null | undefined>;

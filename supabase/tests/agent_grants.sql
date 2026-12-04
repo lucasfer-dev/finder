@@ -1,0 +1,32 @@
+begin;
+insert into auth.users(id,aud,role,email,created_at,updated_at) values ('aaaa1111-1111-4111-8111-111111111111','authenticated','authenticated','radar-security-fixture@example.invalid',now(),now());
+insert into public.radar_members(institution_id,user_id,role) values ('casa','aaaa1111-1111-4111-8111-111111111111','editor'),('sepec','aaaa1111-1111-4111-8111-111111111111','viewer');
+set local role authenticated;
+select set_config('request.jwt.claim.sub','aaaa1111-1111-4111-8111-111111111111',true);
+select set_config('request.jwt.claims','{"sub":"aaaa1111-1111-4111-8111-111111111111","role":"authenticated"}',true);
+do $test$
+declare n int;
+begin
+ select count(*) into n from public.radar_members;
+ if n<>2 then raise exception 'Membership isolation failed: %',n;end if;
+ insert into public.radar_records(institution_id,kind,title) values ('casa','need','Fixture'),('casa','document','Private fixture');
+ begin insert into public.radar_records(institution_id,kind,title) values('vielas','need','Forbidden');raise exception 'Unauthorized insert succeeded';exception when insufficient_privilege then null;end;
+ begin insert into public.radar_agent_grants(client_id,institution_id,can_write) values('bbbb1111-1111-4111-8111-111111111111','sepec',true);raise exception 'Viewer grant escalated';exception when insufficient_privilege then null;end;
+ insert into public.radar_agent_grants(client_id,institution_id,can_write) values('bbbb1111-1111-4111-8111-111111111111','casa',false);
+ perform set_config('request.jwt.claims','{"sub":"aaaa1111-1111-4111-8111-111111111111","role":"authenticated","client_id":"bbbb1111-1111-4111-8111-111111111111"}',true);
+ select count(*) into n from public.radar_members;if n<>1 then raise exception 'OAuth membership scope failed: %',n;end if;
+ select count(*) into n from public.radar_records;if n<>1 then raise exception 'OAuth document isolation failed: %',n;end if;
+ begin insert into public.radar_records(institution_id,kind,title) values('casa','task','Forbidden read-only write');raise exception 'Read-only agent wrote';exception when insufficient_privilege then null;end;
+ perform set_config('request.jwt.claims','{"sub":"aaaa1111-1111-4111-8111-111111111111","role":"authenticated"}',true);
+ update public.radar_agent_grants set can_write=true where client_id='bbbb1111-1111-4111-8111-111111111111';
+ perform set_config('request.jwt.claims','{"sub":"aaaa1111-1111-4111-8111-111111111111","role":"authenticated","client_id":"bbbb1111-1111-4111-8111-111111111111"}',true);
+ insert into public.radar_records(institution_id,kind,title) values('casa','task','Agent fixture');
+ begin update public.radar_records set status='done' where title='Agent fixture';raise exception 'Agent completed critical stage';exception when insufficient_privilege then null;end;
+ select count(*) into n from public.radar_record_audit;if n<>0 then raise exception 'Agent audit visibility failed';end if;
+ perform set_config('request.jwt.claims','{"sub":"aaaa1111-1111-4111-8111-111111111111","role":"authenticated"}',true);
+ select count(*) into n from public.radar_record_audit where record_id in(select id from public.radar_records where title in ('Fixture','Private fixture','Agent fixture'));if n<>3 then raise exception 'Audit failed: %',n;end if;
+ delete from public.radar_agent_grants where client_id='bbbb1111-1111-4111-8111-111111111111';
+ perform set_config('request.jwt.claims','{"sub":"aaaa1111-1111-4111-8111-111111111111","role":"authenticated","client_id":"bbbb1111-1111-4111-8111-111111111111"}',true);
+ select count(*) into n from public.radar_records;if n<>0 then raise exception 'Revocation failed';end if;
+end $test$;
+rollback;
