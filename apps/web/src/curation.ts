@@ -470,3 +470,5 @@ const discoverySources: string[][] = [
   ]
 ];
 sources.push(...discoverySources.filter(([name])=>!sources.some(existing=>existing[0]===name)));
+
+sources.push(["Diário Oficial de Queimados — Dados Abertos","Municipal · API oficial","https://dados.queimados.rj.gov.br/diario-oficial/","API documentada · consulta sem registros nos meses testados; integração pendente"]);
